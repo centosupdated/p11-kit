@@ -1,6 +1,6 @@
 # This spec file has been automatically updated
 Version:	0.23.14
-Release: 4%{?dist}
+Release: 5%{?dist}
 Name:           p11-kit
 Summary:        Library for loading and sharing PKCS#11 modules
 
@@ -11,6 +11,7 @@ Source1:        trust-extract-compat
 Source2:	p11-kit-client.service
 Patch1:         p11-kit-coverity.patch
 Patch2:		p11-kit-lower-libffi-priority.patch
+Patch3:		p11-kit-unloading-fix.patch
 
 BuildRequires:  gcc
 BuildRequires:  libtasn1-devel >= 2.3
@@ -147,6 +148,9 @@ fi
 
 
 %changelog
+* Fri Mar 29 2019 Daiki Ueno <dueno@redhat.com> - 0.23.14-5
+- Fix crash on unloading the library, when it is both linked and dlopen'ed
+
 * Mon Oct 29 2018 Daiki Ueno <dueno@redhat.com> - 0.23.14-4
 - Prefer fixed closures to libffi closures
 
