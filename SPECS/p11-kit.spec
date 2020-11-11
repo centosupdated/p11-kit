@@ -1,6 +1,6 @@
 # This spec file has been automatically updated
 Version:	0.23.21
-Release: 3%{?dist}
+Release: 4%{?dist}
 Name:           p11-kit
 Summary:        Library for loading and sharing PKCS#11 modules
 
@@ -13,6 +13,8 @@ Source3:        trust-extract-compat
 Source4:        p11-kit-client.service
 
 Patch1:         p11-kit-invalid-config.patch
+Patch2:         p11-kit-realloc-zero.patch
+Patch3:         p11-kit-anchor-persist.patch
 
 BuildRequires:  gcc
 BuildRequires:  libtasn1-devel >= 2.3
@@ -154,6 +156,10 @@ fi
 
 
 %changelog
+* Tue Nov 10 2020 Daiki Ueno <dueno@redhat.com> - 0.23.21-4
+- Fix realloc usage on proxy cleanup (#1894979)
+- Make 'trust anchor --store' preserve all attributes from .p11-kit files
+
 * Tue Nov  3 2020 Daiki Ueno <dueno@redhat.com> - 0.23.21-3
 - Restore clobbered changelog entry
 
