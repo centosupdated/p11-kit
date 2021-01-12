@@ -1,6 +1,6 @@
 # This spec file has been automatically updated
-Version:	0.23.21
-Release: 4%{?dist}
+Version:	0.23.22
+Release: 1%{?dist}
 Name:           p11-kit
 Summary:        Library for loading and sharing PKCS#11 modules
 
@@ -12,9 +12,7 @@ Source2:        gpgkey-462225C3B46F34879FC8496CD605848ED7E69871.gpg
 Source3:        trust-extract-compat
 Source4:        p11-kit-client.service
 
-Patch1:         p11-kit-invalid-config.patch
-Patch2:         p11-kit-realloc-zero.patch
-Patch3:         p11-kit-anchor-persist.patch
+Patch1:         p11-kit-dt-needed.patch
 
 BuildRequires:  gcc
 BuildRequires:  libtasn1-devel >= 2.3
@@ -29,6 +27,7 @@ BuildRequires:  bash-completion
 # Remove this once it is fixed
 BuildRequires:  pkgconfig(glib-2.0)
 BuildRequires:  gnupg2
+BuildRequires:  /usr/bin/xsltproc
 
 %description
 p11-kit provides a way to load and enumerate PKCS#11 modules, as well
@@ -156,6 +155,11 @@ fi
 
 
 %changelog
+* Mon Jan 11 2021 Daiki Ueno <dueno@redhat.com> - 0.23.22-1
+- Rebase to 0.23.22 to fix memory safety issues (CVE-2020-29361, CVE-2020-29362, and CVE-2020-29363)
+- Preserve DT_NEEDED information from the previous version, flagged by rpmdiff
+- Add xsltproc to BR
+
 * Tue Nov 10 2020 Daiki Ueno <dueno@redhat.com> - 0.23.21-4
 - Fix realloc usage on proxy cleanup (#1894979)
 - Make 'trust anchor --store' preserve all attributes from .p11-kit files
